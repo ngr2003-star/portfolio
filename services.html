@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خدمات من</title>
+
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;}
+  body{background:#fff7fb;color:#333;}
+
+  header{
+    background:linear-gradient(90deg,#ff5c8d,#ffb347);
+    padding:20px;
+    text-align:center;
+    color:white;
+    font-size:26px;
+    font-weight:bold;
+  }
+  nav a{
+    margin:0 15px;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.3s;
+  }
+  nav a:hover{opacity:.7;}
+
+  /* Hero for Services */
+  .hero-service{
+    background:linear-gradient(120deg,#ff9a9e,#fad0c4);
+    text-align:center;
+    padding:60px 20px;
+    color:white;
+  }
+  .hero-service h1{
+    font-size:40px;
+    margin-bottom:15px;
+  }
+
+  /* Services Cards */
+  .services-container{
+    max-width:1100px;
+    margin:50px auto;
+    padding:0 20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+  }
+  .service-card{
+    background:linear-gradient(135deg,#fad0c4,#ff9a9e);
+    padding:25px;
+    border-radius:15px;
+    color:white;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.3s;
+    opacity:0;
+    transform:translateY(25px);
+  }
+  .service-card.visible{
+    opacity:1;
+    transform:translateY(0);
+    transition:all .7s ease;
+  }
+  .service-card:hover{
+    transform:translateY(-10px) scale(1.05);
+  }
+  .service-card h3{
+    font-size:22px;
+    margin-bottom:12px;
+  }
+  .service-card p{
+    line-height:1.7;
+  }
+
+  /* Pricing Section */
+  .pricing{
+    background:#ffe5f2;
+    padding:50px 20px;
+    text-align:center;
+  }
+  .pricing h2{
+    margin-bottom:30px;
+    font-size:28px;
+  }
+  .price-box{
+    max-width:350px;
+    margin:0 auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+  }
+  .price-box h3{
+    margin-bottom:10px;
+    font-size:22px;
+  }
+  .price{
+    font-size:30px;
+    margin:15px 0;
+    color:#ff5c8d;
+    font-weight:bold;
+  }
+  .price-box button{
+    padding:12px 20px;
+    background:#ff5c8d;
+    border:none;
+    color:white;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+  }
+  .price-box button:hover{
+    background:#ff3b70;
+  }
+
+  /* Testimonials */
+  .testimonials{
+    background:#ffdcec;
+    text-align:center;
+    padding:50px 20px;
+  }
+  .testimonials h2{margin-bottom:30px;}
+  .testimonial{
+    display:none;
+    max-width:600px;
+    margin:auto;
+    font-size:18px;
+  }
+  .testimonial.active{display:block;}
+
+  footer{
+    background:linear-gradient(90deg,#ff5c8d,#ffb347);
+    padding:20px;
+    text-align:center;
+    color:white;
+    margin-top:40px;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+خدمات زهرا 
+  <nav>
+    <a href="index.html">خانه</a>
+    <a href="about.html">درباره ما</a>
+  </nav>
+</header>
+
+<section class="hero-service">
+  <h1>خدمات من</h1>
+  <p>طراحی حرفه‌ای، ریسپانسیو و مدرن برای برند شما</p>
+</section>
+
+<section class="services-container">
+  <div class="service-card">
+    <h3>طراحی رابط کاربری (UI)</h3>
+    <p>طراحی صفحات زیبا، مدرن و استاندارد با رنگ‌بندی جذاب.</p>
+  </div>
+
+  <div class="service-card">
+    <h3>طراحی تجربه کاربری (UX)</h3>
+    <p>تحلیل رفتار کاربر، طراحی مسیر و بهینه‌سازی تجربه کاربری.</p>
+  </div>
+
+  <div class="service-card">
+    <h3>کدنویسی Front-End</h3>
+    <p>پیاده‌سازی کامل با HTML, CSS, JS و ریسپانسیو کامل موبایل.</p>
+  </div>
+
+  <div class="service-card">
+    <h3>بهینه‌سازی سرعت سایت</h3>
+    <p>افزایش سرعت لود، کاهش حجم تصاویر و بهبود عملکرد.</p>
+  </div>
+</section>
+
+<section class="pricing">
+  <h2>پکیج طراحی سایت</h2>
+  <div class="price-box">
+    <h3>پلن حرفه‌ای</h3>
+    <div class="price">۲,۵۰۰,۰۰۰ تومان</div>
+    <p>تحویل در ۴ روز – ریسپانسیو کامل – طراحی مدرن</p>
+    <button>ثبت سفارش</button>
+  </div>
+</section>
+
+<section class="testimonials">
+  <h2>نظرات مشتریان</h2>
+
+  <div class="testimonial active">"طراحی حرفه‌ای و تحویل سریع. بسیار راضی بودم!" – مریم</div>
+  <div class="testimonial">"خلاق، دقیق و خوش‌قول. ممنون نگار!" – امیر</div>
+  <div class="testimonial">"واقعا بهترین طراح که دیدم." – الهام</div>
+
+  <button onclick="nextTestimonial()" style="margin-top:20px;padding:10px 20px;border:none;border-radius:7px;background:#ff5c8d;color:white;">
+    بعدی
+  </button>
+</section>
+
+<footer>
+  ساخته شده با عشق توسط نگار 💗
+</footer>
+
+<script>
+  // fade-up animation
+  const cards = document.querySelectorAll('.service-card');
+  window.addEventListener('scroll', () => {
+    cards.forEach(card => {
+      const rect = card.getBoundingClientRect().top;
+      if(rect < window.innerHeight - 50){
+        card.classList.add('visible');
+      }
+    });
+  });
+
+  // testimonials slider
+  let current = 0;
+  function nextTestimonial(){
+    const t = document.querySelectorAll('.testimonial');
+    t[current].classList.remove('active');
+    current = (current + 1) % t.length;
+    t[current].classList.add('active');
+  }
+</script>
+
+</body>
+</html>

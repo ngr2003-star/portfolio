@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>درباره ما</title>
+<style>
+  /* Reset + base */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: "IRANSans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg,#fff8fb 0%, #fff0f6 100%);
+    color:#222;
+    -webkit-font-smoothing:antialiased;
+    direction:rtl;
+    line-height:1.6;
+  }
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:1000;
+    background:linear-gradient(90deg,#ff6a95 0%, #ffb05a 100%);
+    color:#fff;padding:18px 20px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+  }
+  .brand{font-weight:800;font-size:18px}
+  nav{display:flex;gap:12px;align-items:center}
+  nav a{color:rgba(255,255,255,0.95);text-decoration:none;font-weight:700;padding:6px 10px;border-radius:8px;transition:all .18s}
+  nav a:hover{transform:translateY(-3px);opacity:.95}
+
+  /* Container */
+  .container{max-width:1150px;margin:28px auto;padding:0 18px}
+
+  /* About hero */
+  .about-hero{
+    display:flex;gap:24px;align-items:center;
+    background:linear-gradient(120deg, rgba(255,154,158,0.12), rgba(255,208,196,0.12));
+    border-radius:18px;padding:28px;
+    box-shadow:0 8px 30px rgba(255,90,140,0.06);
+    overflow:hidden;
+  }
+  .about-left{flex:1;min-width:200px}
+  .eyebadge{
+    display:inline-block;padding:6px 12px;border-radius:999px;
+    background:linear-gradient(90deg,#ff8fb1,#ffb347);color:#fff;font-weight:700;margin-bottom:12px;
+    box-shadow:0 6px 18px rgba(255,115,150,0.12);
+  }
+  .about-title{font-size:28px;font-weight:800;margin-bottom:10px;color:#2b2b2b}
+  .about-text{font-size:16px;color:#444;opacity:.95}
+  .cta-row{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    padding:10px 16px;border-radius:12px;border:none;cursor:pointer;font-weight:700;
+    box-shadow:0 8px 20px rgba(0,0,0,0.06);
+  }
+  .btn-primary{background:linear-gradient(90deg,#ff5c8d,#ffb347);color:#fff}
+  .btn-ghost{background:transparent;border:2px solid rgba(0,0,0,0.06);color:#333}
+
+  /* Hero image / decoration */
+  .about-right{width:320px;flex-shrink:0;display:flex;justify-content:center;align-items:center}
+  .hero-card{
+    width:290px;height:180px;border-radius:16px;
+    background:linear-gradient(135deg,#ffb6c1,#ffd1a9);
+    box-shadow:0 20px 40px rgba(255,120,150,0.12);
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    color:#fff;font-weight:800;font-size:18px;
+    transform:translateY(0);transition:transform .45s cubic-bezier(.2,.9,.2,1);
+  }
+  .about-hero:hover .hero-card{transform:translateY(-8px) rotate(-1deg)}
+
+  /* Team section */
+  .section-title{font-size:22px;margin:32px 0 18px;font-weight:800;color:#2b2b2b}
+  .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+  .team-card{
+    padding:18px;border-radius:14px;color:#fff;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;gap:12px;
+    transition:transform .28s ease, box-shadow .28s ease;
+    box-shadow:0 10px 30px rgba(12,12,12,0.06);
+  }
+  .team-card:hover{transform:translateY(-10px) scale(1.02)}
+  .team-avatar{width:86px;height:86px;border-radius:50%;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+  .team-name{font-weight:800}
+  .team-role{font-size:13px;opacity:.95}
+
+  /* colorful gradients for cards */
+  .g1{background:linear-gradient(135deg,#ff9a9e,#fad0c4)}
+  .g2{background:linear-gradient(135deg,#84d9ff,#b3e6ff)}
+  .g3{background:linear-gradient(135deg,#c8a2ff,#ffd6f0)}
+  .g4{background:linear-gradient(135deg,#ffd27a,#ff9a9e)}
+  .g5{background:linear-gradient(135deg,#9ef5c1,#7ef0c8)}
+
+  /* Timeline */
+  .timeline{
+    margin-top:28px;padding:26px;border-radius:14px;background:linear-gradient(180deg,#fff9fb,#fff3f6);
+    box-shadow:0 10px 30px rgba(200,50,120,0.04);
+    position:relative;overflow:visible;
+  }
+  .timeline-line{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:6px;height:calc(100% - 36px);background:linear-gradient(180deg,#ff6a95,#ffb347);border-radius:6px}
+  .timeline-item{
+    width:50%;padding:16px 18px;border-radius:12px;color:#fff;font-weight:700;
+    margin-bottom:18px;position:relative;opacity:0;transform:translateY(18px);
+    transition:all .6s cubic-bezier(.2,.85,.25,1);
+  }
+  .timeline-item.left{left:0;text-align:right}
+  .timeline-item.right{left:50%;text-align:left}
+  .timeline-item::after{content:"";position:absolute;top:18px;width:14px;height:14px;border-radius:50%;background:#fff;border:4px solid transparent}
+  .timeline-item.left::after{right:-30px;border-color:#ff6a95}
+  .timeline-item.right::after{left:-30px;border-color:#ff6a95}
+
+  /* color blocks */
+  .t1{background:linear-gradient(135deg,#ff9a9e,#ffb3c7)}
+  .t2{background:linear-gradient(135deg,#b3e6ff,#a3d8ff);color:#213546}
+  .t3{background:linear-gradient(135deg,#ffd9b3,#ffb347)}
+  .t4{background:linear-gradient(135deg,#d2b3ff,#ffd6f0);color:#2b1e3a}
+
+  /* Modal */
+  .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:9999}
+  .modal-card{width:94%;max-width:520px;background:#fff;border-radius:12px;padding:20px;box-shadow:0 30px 60px rgba(0,0,0,0.25)}
+  .modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .modal-close{background:transparent;border:none;font-size:22px;cursor:pointer}
+  .modal-body{margin-top:12px;color:#333}
+
+  /* small helper */
+  .muted{opacity:.85;font-weight:600;font-size:13px;color:#333}
+
+  /* responsive */
+  @media(max-width:900px){
+    .about-hero{flex-direction:column-reverse;align-items:flex-start;padding:20px}
+    .about-right{width:100%}
+    .hero-card{width:100%;height:160px}
+    .timeline-item{width:100% !important;left:0 !important;text-align:right}
+    .timeline-line{left:20px}
+  }
+  @media(max-width:420px){
+    .about-title{font-size:20px}
+    .about-text{font-size:15px}
+    .brand{font-size:16px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">پورتفولیوی زهرا</div>
+  <nav>
+    <a href="index.html">خانه</a>
+    <a href="services.html">خدمات</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <!-- About hero -->
+  <section class="about-hero" aria-labelledby="about-title">
+    <div class="about-left">
+      <span class="eyebadge">تیم خلاق • رنگی • عاشق طراحی</span>
+      <h1 id="about-title" class="about-title">سلام! ما چند نفر عاشق طراحی و برنامه‌نویسی هستیم</h1>
+      <p class="about-text">
+        ما دور هم جمع شدیم تا سایت‌هایی بسازیم که هم زیبا باشن هم کاربردی. هر پروژه برای ما مثل یه قصه‌ٔ جدیده — پر از انرژی، خلاقیت و جزئیات.  
+        هدف ما اینه که کارفرما نه فقط یه سایت داشته باشه، بلکه تجربه‌ای که با کاربرانش درمیون می‌ذاره، خاص باشه.
+      </p>
+
+      <div class="cta-row">
+        <button class="btn btn-primary" onclick="location.href='services.html'">مشاهده خدمات</button>
+        <button class="btn btn-ghost" onclick="openModal('درخواست همکاری','برای همکاری لطفاً از طریق ایمیل یا صفحه خدمات یک پیام برامون بفرستید. ما در کمتر از ۲۴ ساعت پاسخ میدیم.')">درخواست همکاری</button>
+      </div>
+    </div>
+
+    <div class="about-right">
+      <div class="hero-card">تیم من<div style="font-size:12px;font-weight:600;margin-top:8px;opacity:.95">رنگی، دقیق، خوش‌قول</div></div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <h2 class="section-title">تیم ما</h2>
+  <div class="team-grid" id="teamGrid">
+    <div class="team-card g1" onclick="openModal('زهرا','Front-End Developer — علاقه‌مند به طراحی زیبا و واکنش‌گرا. مهارت‌ها: HTML, CSS, JavaScript (Basic)')">
+      <div class="team-avatar">ZP</div>
+      <div class="team-name">زهرا پاینده</div>
+      <div class="team-role muted">Front-End Developer</div>
+    </div>
+
+    <div class="team-card g2" onclick="openModal('علی','UI/UX Designer — تمرکز روی تجربه کاربری و طراحی بصری.مهارت‌ها: Figma, Wireframing')">
+      <div class="team-avatar">ع</div>
+      <div class="team-name">علی</div>
+      <div class="team-role muted">UI/UX Designer</div>
+    </div>
+
+    <div class="team-card g3" onclick="openModal('مینا','Back-End Developer — مدیریت سرورها و دیتابیس‌ها.مهارت‌ها: PHP (Learning), MySQL')">
+      <div class="team-avatar">م</div>
+      <div class="team-name">مینا</div>
+      <div class="team-role muted">Back-End Developer</div>
+    </div>
+
+    <div class="team-card g4" onclick="openModal('سارا','Project Manager — هماهنگی، زمان‌بندی و کیفیت پروژه')">
+      <div class="team-avatar">س</div>
+      <div class="team-name">سارا</div>
+      <div class="team-role muted">Project Manager</div>
+    </div>
+
+    <div class="team-card g5" onclick="openModal('نوید','Motion Designer — انیمیشن‌های نرم و حرفه‌ای برای صفحات')">
+      <div class="team-avatar">ن</div>
+      <div class="team-name">نوید</div>
+      <div class="team-role muted">Motion Designer</div>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <h2 class="section-title">مسیر ما</h2>
+  <section class="timeline" id="timeline">
+    <div class="timeline-line" aria-hidden="true"></div>
+
+    <div class="timeline-item left t1" data-animate>شروع: از ایده تا طرح — ۱۴۰۲</div>
+    <div class="timeline-item right t2" data-animate>اولین پروژه حرفه‌ای — ۱۴۰۳</div>
+    <div class="timeline-item left t3" data-animate>توسعه خدمات و بزرگ‌تر شدن تیم — ۱۴۰۴</div>
+    <div class="timeline-item right t4" data-animate>اهداف سال آینده — رشد برند و محصول‌های اختصاصی — ۱۴۰۵</div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer style="margin-top:36px;padding:20px;text-align:center;color:#fff;background:linear-gradient(90deg,#ff6a95,#ffb347)">
+  © ۲۰۲۵ تیم زهرا — ساخته شده با عشق 💗
+</footer>
+
+<!-- Modal -->
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card" role="document">
+    <div class="modal-head">
+      <strong id="modalTitle">عنوان</strong>
+      <button class="modal-close" aria-label="بستن" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody">متن…</div>
+  </div>
+</div>
+
+<script>
+  /* Modal functions */
+  const modal = document.getElementById('modal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBody');
+
+  function openModal(title, body){
+    modalTitle.innerText = title || 'توضیحات';
+    modalBody.innerText = body || 'اطلاعات بیشتر...';
+    modal.style.display = 'flex';
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    modal.style.display = 'none';
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  }
+
+  // Close modal on background click
+  modal.addEventListener('click', (e)=>{
+    if(e.target === modal) closeModal();
+  });
+
+  // Animate timeline & team cards on scroll (simple)
+  const animated = document.querySelectorAll('[data-animate]');
+  const teamCards = document.querySelectorAll('.team-card');
+
+  function revealOnScroll(){
+    const trigger = window.innerHeight * 0.85;
+    animated.forEach((el,i)=>{
+      const top = el.getBoundingClientRect().top;
+      if(top < trigger){
+        el.style.opacity = 1;
+        el.style.transform = 'translateY(0)';
+      }
+    });
+    teamCards.forEach((card, idx)=>{
+      const top = card.getBoundingClientRect().top;
+      if(top < trigger){
+        card.style.opacity = 1;
+        card.style.transform = 'translateY(0)';
+        card.style.transitionDelay = (idx*80) + 'ms';
+      }
+    });
+  }
+
+  // initial hide state for team cards
+  teamCards.forEach(c=>{
+    c.style.opacity = 0;
+    c.style.transform = 'translateY(18px)';
+  });
+  animated.forEach(a=>{ a.style.opacity = 0; a.style.transform = 'translateY(18px)'; });
+
+  window.addEventListener('scroll', revealOnScroll);
+  window.addEventListener('load', revealOnScroll);
+
+  // Accessibility: close modal with ESC
+  window.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape') closeModal();
+  });
+</script>
+
+</body>
+</html>
